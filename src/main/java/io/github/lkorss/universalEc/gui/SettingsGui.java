@@ -97,11 +97,20 @@ public class SettingsGui implements InventoryHolder {
 
         plugin.getSettingsManager().save(player);
         refresh();
+
+        if (isVolumeOrPitchSlot(slot)) {
+            plugin.playPreviewSound(player);
+        }
     }
 
     @Override
     public @NotNull Inventory getInventory() {
         return inventory;
+    }
+
+    private boolean isVolumeOrPitchSlot(int slot) {
+        return slot == VOLUME_MINUS_SLOT || slot == VOLUME_PLUS_SLOT
+                || slot == PITCH_MINUS_SLOT || slot == PITCH_PLUS_SLOT;
     }
 
     private String state(boolean enabled) {

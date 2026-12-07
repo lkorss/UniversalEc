@@ -54,15 +54,21 @@ public final class UniversalEc extends JavaPlugin {
 
     public void playEnderChestSound(Player player) {
         PlayerSettings settings = settingsManager.getSettings(player);
-        if (!settings.isSoundEnabled()) {
-            return;
+        if (settings.isSoundEnabled()) {
+            playSound(player, settings.getSoundName());
         }
+    }
 
-        String soundName = settings.getSoundName();
+    public void playPreviewSound(Player player) {
+        playEnderChestSound(player);
+    }
+
+    private void playSound(Player player, String soundName) {
         if (soundName == null || soundName.equalsIgnoreCase("NONE")) {
             return;
         }
 
+        PlayerSettings settings = settingsManager.getSettings(player);
         try {
             Sound sound = Sound.valueOf(soundName.toUpperCase());
             player.playSound(player.getLocation(), sound, settings.getVolume(), settings.getPitch());

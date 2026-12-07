@@ -3,6 +3,7 @@ package io.github.lkorss.universalEc.gui;
 import io.github.lkorss.universalEc.UniversalEc;
 import io.github.lkorss.universalEc.settings.PlayerSettings;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -24,8 +25,7 @@ public class SoundGui implements InventoryHolder {
             "BLOCK_NOTE_BLOCK_PLING",
             "ENTITY_EXPERIENCE_ORB_PICKUP",
             "ENTITY_ITEM_PICKUP",
-            "UI_BUTTON_CLICK",
-            "BLOCK_AMETHYST_BLOCK_CHIME"
+            "UI_BUTTON_CLICK"
     );
 
     private final UniversalEc plugin;
@@ -50,7 +50,7 @@ public class SoundGui implements InventoryHolder {
             String soundName = SOUNDS.get(i);
             boolean selected = soundName.equalsIgnoreCase(settings.getSoundName());
             String lore = plugin.getMessageManager().getRawMessage(selected ? "gui.selected" : "gui.sound-item-lore");
-            inventory.setItem(SOUND_SLOTS[i], item(Material.NOTE_BLOCK, "&e" + soundName, lore));
+            inventory.setItem(SOUND_SLOTS[i], item(Material.NOTE_BLOCK, ChatColor.YELLOW + soundName, lore));
         }
 
         inventory.setItem(BACK_SLOT, item(Material.ARROW,
