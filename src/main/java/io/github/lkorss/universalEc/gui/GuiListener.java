@@ -33,7 +33,7 @@ public class GuiListener implements Listener {
         }
 
         if (holder instanceof SettingsGui gui) {
-            gui.handleClick(player, event.getRawSlot());
+            gui.handleClick(player, event.getRawSlot(), event.getClick());
         } else if (holder instanceof SoundGui gui) {
             gui.handleClick(player, event.getRawSlot());
         }

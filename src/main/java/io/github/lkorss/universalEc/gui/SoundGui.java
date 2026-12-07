@@ -18,13 +18,12 @@ import java.util.List;
 public class SoundGui implements InventoryHolder {
 
     private static final int BACK_SLOT = 22;
-    private static final int[] SOUND_SLOTS = {10, 11, 12, 13, 14, 15, 16};
+    private static final int ROW_CENTER = 13;
     private static final List<String> SOUNDS = List.of(
             "BLOCK_ENDER_CHEST_OPEN",
             "BLOCK_ENDER_CHEST_CLOSE",
             "BLOCK_NOTE_BLOCK_PLING",
             "ENTITY_EXPERIENCE_ORB_PICKUP",
-            "ENTITY_ITEM_PICKUP",
             "UI_BUTTON_CLICK"
     );
 
@@ -45,12 +44,13 @@ public class SoundGui implements InventoryHolder {
 
     public void refresh() {
         PlayerSettings settings = plugin.getSettingsManager().getSettings(player);
+        int start = firstSoundSlot();
 
-        for (int i = 0; i < SOUNDS.size() && i < SOUND_SLOTS.length; i++) {
+        for (int i = 0; i < SOUNDS.size(); i++) {
             String soundName = SOUNDS.get(i);
             boolean selected = soundName.equalsIgnoreCase(settings.getSoundName());
             String lore = plugin.getMessageManager().getRawMessage(selected ? "gui.selected" : "gui.sound-item-lore");
-            inventory.setItem(SOUND_SLOTS[i], item(Material.NOTE_BLOCK, ChatColor.YELLOW + soundName, lore));
+            inventory.setItem(start + i, item(Material.NOTE_BLOCK, ChatColor.YELLOW + soundName, lore));
         }
 
         inventory.setItem(BACK_SLOT, item(Material.ARROW,
@@ -85,13 +85,13 @@ public class SoundGui implements InventoryHolder {
         return inventory;
     }
 
+    private int firstSoundSlot() {
+        return ROW_CENTER - (SOUNDS.size() - 1) / 2;
+    }
+
     private int soundIndex(int slot) {
-        for (int i = 0; i < SOUND_SLOTS.length; i++) {
-            if (SOUND_SLOTS[i] == slot) {
-                return i;
-            }
-        }
-        return -1;
+        int index = slot - firstSoundSlot();
+        return index >= 0 && index < SOUNDS.size() ? index : -1;
     }
 
     private void preview(Player player, String soundName, PlayerSettings settings) {

@@ -29,7 +29,6 @@ gui:
   pitch:
     name: "&ePitch: &f%value%"
     lore: "&7Range: &f0.5 &7- &f2.0"
-  decrease: "&c-0.1"
-  increase: "&a+0.1"
+  adjust-lore: "&7Left click: &a+0.1 &7| Right click: &c-0.1"
   back: "&7Back"
   sound-item-lore: "&7Click to select."

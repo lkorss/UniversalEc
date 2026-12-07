@@ -5,6 +5,7 @@ import io.github.lkorss.universalEc.settings.PlayerSettings;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
@@ -17,17 +18,12 @@ import java.util.Locale;
 public class SettingsGui implements InventoryHolder {
 
     private static final int SILENT_SLOT = 4;
-    private static final int SOUND_TOGGLE_SLOT = 10;
-    private static final int SOUND_SELECT_SLOT = 12;
-    private static final int VOLUME_MINUS_SLOT = 14;
+    private static final int SOUND_TOGGLE_SLOT = 11;
+    private static final int SOUND_SELECT_SLOT = 13;
     private static final int VOLUME_SLOT = 15;
-    private static final int VOLUME_PLUS_SLOT = 16;
-    private static final int PITCH_MINUS_SLOT = 21;
-    private static final int PITCH_SLOT = 22;
-    private static final int PITCH_PLUS_SLOT = 23;
+    private static final int PITCH_SLOT = 17;
 
-    private static final float VOLUME_STEP = 0.1f;
-    private static final float PITCH_STEP = 0.1f;
+    private static final float STEP = 0.1f;
 
     private final UniversalEc plugin;
     private final Player player;
@@ -59,24 +55,18 @@ public class SettingsGui implements InventoryHolder {
                 plugin.getMessageManager().getRawMessage("gui.sound-select.name"),
                 message("gui.sound-select.lore", "%sound%", settings.getSoundName())));
 
-        inventory.setItem(VOLUME_MINUS_SLOT, item(Material.RED_STAINED_GLASS_PANE,
-                plugin.getMessageManager().getRawMessage("gui.decrease")));
         inventory.setItem(VOLUME_SLOT, item(Material.EXPERIENCE_BOTTLE,
                 message("gui.volume.name", "%value%", format(settings.getVolume())),
-                plugin.getMessageManager().getRawMessage("gui.volume.lore")));
-        inventory.setItem(VOLUME_PLUS_SLOT, item(Material.LIME_STAINED_GLASS_PANE,
-                plugin.getMessageManager().getRawMessage("gui.increase")));
+                plugin.getMessageManager().getRawMessage("gui.volume.lore"),
+                plugin.getMessageManager().getRawMessage("gui.adjust-lore")));
 
-        inventory.setItem(PITCH_MINUS_SLOT, item(Material.RED_STAINED_GLASS_PANE,
-                plugin.getMessageManager().getRawMessage("gui.decrease")));
         inventory.setItem(PITCH_SLOT, item(Material.AMETHYST_SHARD,
                 message("gui.pitch.name", "%value%", format(settings.getPitch())),
-                plugin.getMessageManager().getRawMessage("gui.pitch.lore")));
-        inventory.setItem(PITCH_PLUS_SLOT, item(Material.LIME_STAINED_GLASS_PANE,
-                plugin.getMessageManager().getRawMessage("gui.increase")));
+                plugin.getMessageManager().getRawMessage("gui.pitch.lore"),
+                plugin.getMessageManager().getRawMessage("gui.adjust-lore")));
     }
 
-    public void handleClick(Player player, int slot) {
+    public void handleClick(Player player, int slot, ClickType click) {
         PlayerSettings settings = plugin.getSettingsManager().getSettings(player);
 
         switch (slot) {
@@ -86,10 +76,8 @@ public class SettingsGui implements InventoryHolder {
                 new SoundGui(plugin, player).open();
                 return;
             }
-            case VOLUME_MINUS_SLOT -> settings.setVolume(clamp(settings.getVolume() - VOLUME_STEP, 0.0f, 1.0f));
-            case VOLUME_PLUS_SLOT -> settings.setVolume(clamp(settings.getVolume() + VOLUME_STEP, 0.0f, 1.0f));
-            case PITCH_MINUS_SLOT -> settings.setPitch(clamp(settings.getPitch() - PITCH_STEP, 0.5f, 2.0f));
-            case PITCH_PLUS_SLOT -> settings.setPitch(clamp(settings.getPitch() + PITCH_STEP, 0.5f, 2.0f));
+            case VOLUME_SLOT -> settings.setVolume(clamp(settings.getVolume() + step(click), 0.0f, 1.0f));
+            case PITCH_SLOT -> settings.setPitch(clamp(settings.getPitch() + step(click), 0.5f, 2.0f));
             default -> {
                 return;
             }
@@ -98,7 +86,7 @@ public class SettingsGui implements InventoryHolder {
         plugin.getSettingsManager().save(player);
         refresh();
 
-        if (isVolumeOrPitchSlot(slot)) {
+        if (slot == VOLUME_SLOT || slot == PITCH_SLOT) {
             plugin.playPreviewSound(player);
         }
     }
@@ -108,9 +96,8 @@ public class SettingsGui implements InventoryHolder {
         return inventory;
     }
 
-    private boolean isVolumeOrPitchSlot(int slot) {
-        return slot == VOLUME_MINUS_SLOT || slot == VOLUME_PLUS_SLOT
-                || slot == PITCH_MINUS_SLOT || slot == PITCH_PLUS_SLOT;
+    private float step(ClickType click) {
+        return click.isRightClick() ? -STEP : STEP;
     }
 
     private String state(boolean enabled) {
