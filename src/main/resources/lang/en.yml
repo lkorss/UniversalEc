@@ -5,5 +5,31 @@ must-have-chest: "&cYou must have an Ender Chest in your inventory to open it!"
 opened-via-command: "&aYou have successfully opened your Ender Chest!"
 opened-via-click: "&aYou opened the Ender Chest from your hand!"
 config-reloaded: "&aConfiguration and localization files have been successfully reloaded!"
-unec-usage: "&dUniversalEc &7| Usage: &e/unec reload"
+unec-usage: "&dUniversalEc &7| Usage: &e/unec &7- settings, &e/unec reload &7- reload"
 sound-error: "Could not play sound! Please check sound.name in config.yml. Error: "
+
+gui:
+  settings-title: "&8UniversalEc | Settings"
+  sound-title: "&8UniversalEc | Sound"
+  enabled: "&aenabled"
+  disabled: "&cdisabled"
+  selected: "&aSelected"
+  chat-silent:
+    name: "&eChat silent mode: %state%"
+    lore: "&7Hides all plugin messages in chat."
+  sound:
+    name: "&eSound: %state%"
+    lore: "&7Turns the sound on or off completely."
+  sound-select:
+    name: "&eChoose sound"
+    lore: "&7Current: &f%sound%"
+  volume:
+    name: "&eVolume: &f%value%"
+    lore: "&7Range: &f0.0 &7- &f1.0"
+  pitch:
+    name: "&ePitch: &f%value%"
+    lore: "&7Range: &f0.5 &7- &f2.0"
+  decrease: "&c-0.1"
+  increase: "&a+0.1"
+  back: "&7Back"
+  sound-item-lore: "&7Click to select."

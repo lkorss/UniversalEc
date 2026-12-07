@@ -5,5 +5,31 @@ must-have-chest: "&cЧтобы открыть эндер-сундук, он до
 opened-via-command: "&aВы успешно открыли свой Эндер-сундук!"
 opened-via-click: "&aВы открыли Эндер-сундук из руки!"
 config-reloaded: "&aКонфигурация и файлы локализации успешно перезагружены!"
-unec-usage: "&dUniversalEc &7| Используйте: &e/unec reload"
+unec-usage: "&dUniversalEc &7| Используйте: &e/unec &7- настройки, &e/unec reload &7- перезагрузка"
 sound-error: "Не удалось воспроизвести звук! Проверьте sound.name в config.yml. Ошибка: "
+
+gui:
+  settings-title: "&8UniversalEc | Настройки"
+  sound-title: "&8UniversalEc | Выбор звука"
+  enabled: "&aвключён"
+  disabled: "&cвыключен"
+  selected: "&aВыбран"
+  chat-silent:
+    name: "&eТихий режим чата: %state%"
+    lore: "&7Скрывает все сообщения плагина в чате."
+  sound:
+    name: "&eЗвук: %state%"
+    lore: "&7Полностью включает или выключает звук."
+  sound-select:
+    name: "&eВыбор звука"
+    lore: "&7Текущий: &f%sound%"
+  volume:
+    name: "&eГромкость: &f%value%"
+    lore: "&7Диапазон: &f0.0 &7- &f1.0"
+  pitch:
+    name: "&eПитч: &f%value%"
+    lore: "&7Диапазон: &f0.5 &7- &f2.0"
+  decrease: "&c-0.1"
+  increase: "&a+0.1"
+  back: "&7Назад"
+  sound-item-lore: "&7Нажмите, чтобы выбрать."

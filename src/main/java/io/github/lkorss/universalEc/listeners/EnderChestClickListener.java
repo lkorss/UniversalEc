@@ -35,7 +35,7 @@ public class EnderChestClickListener implements Listener {
 
             if (!player.hasPermission("universalec.use.click")) {
                 if (!plugin.getConfig().getBoolean("silent-mode.no-permission.on-click-hand", true)) {
-                    player.sendMessage(plugin.getMessageManager().getMessage("no-permission"));
+                    plugin.sendMessage(player, "no-permission");
                 }
                 return;
             }
@@ -45,7 +45,7 @@ public class EnderChestClickListener implements Listener {
             plugin.playEnderChestSound(player);
 
             if (!plugin.getConfig().getBoolean("silent-mode.on-success-open.on-click-hand", true)) {
-                player.sendMessage(plugin.getMessageManager().getMessage("opened-via-click"));
+                plugin.sendMessage(player, "opened-via-click");
             }
         }
     }

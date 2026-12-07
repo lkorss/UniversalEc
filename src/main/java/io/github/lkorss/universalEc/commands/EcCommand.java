@@ -27,20 +27,20 @@ public class EcCommand implements CommandExecutor {
 
         if (!player.hasPermission("universalec.command.ec")) {
             if (!plugin.getConfig().getBoolean("silent-mode.no-permission.on-command-ec", false)) {
-                player.sendMessage(plugin.getMessageManager().getMessage("no-permission"));
+                plugin.sendMessage(player, "no-permission");
             }
             return true;
         }
 
         if (!player.getInventory().contains(Material.ENDER_CHEST)) {
-            player.sendMessage(plugin.getMessageManager().getMessage("must-have-chest"));
+            plugin.sendMessage(player, "must-have-chest");
             return true;
         }
 
         player.openInventory(player.getEnderChest());
         plugin.playEnderChestSound(player);
         if (!plugin.getConfig().getBoolean("silent-mode.on-success-open.on-command-ec", false)) {
-            player.sendMessage(plugin.getMessageManager().getMessage("opened-via-command"));
+            plugin.sendMessage(player, "opened-via-command");
         }
         return true;
     }

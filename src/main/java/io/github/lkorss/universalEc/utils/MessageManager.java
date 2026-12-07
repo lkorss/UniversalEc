@@ -32,18 +32,25 @@ public class MessageManager {
     }
 
     public String getMessage(String key) {
+        return format(key, true);
+    }
+
+    public String getRawMessage(String key) {
+        return format(key, false);
+    }
+
+    private String format(String key, boolean usePrefix) {
         String msg = langConfig.getString(key);
         if (msg == null) {
             return "§c[Missing message: " + key + "]";
         }
 
-        boolean usePrefix = plugin.getConfig().getBoolean("prefix-enabled", true);
+        String translated = translateColor(msg);
 
-        if (usePrefix) {
-            return prefix + translateColor(msg);
-        } else {
-            return translateColor(msg);
+        if (usePrefix && plugin.getConfig().getBoolean("prefix-enabled", true)) {
+            return prefix + translated;
         }
+        return translated;
     }
 
     @SuppressWarnings("deprecation")

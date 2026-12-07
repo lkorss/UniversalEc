@@ -13,8 +13,7 @@ commands:
     permission: universalec.command.ec
     aliases: [enderchest, echest]
   unec:
-    description: Managing the UniversalEc plugin.
-    permission: universalec.admin
+    description: Opens personal settings or manages the UniversalEc plugin.
     aliases: [universalec]
 
 permissions:
@@ -24,6 +23,9 @@ permissions:
   universalec.use.click:
     description: Allows you to open an ender chest by right-clicking.
     default: op
+  universalec.settings:
+    description: Allows you to open personal settings with /unec.
+    default: true
   universalec.admin:
     description: Access to reload the plugin (/unec reload)
     default: op
