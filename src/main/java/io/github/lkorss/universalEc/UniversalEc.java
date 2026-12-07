@@ -54,15 +54,24 @@ public final class UniversalEc extends JavaPlugin {
 
     public void playEnderChestSound(Player player) {
         PlayerSettings settings = settingsManager.getSettings(player);
-        if (!settings.isSoundEnabled()) {
-            return;
+        if (settings.isSoundEnabled()) {
+            playSound(player, settings.getSoundName());
         }
+    }
 
-        String soundName = settings.getSoundName();
+    public void playErrorSound(Player player) {
+        PlayerSettings settings = settingsManager.getSettings(player);
+        if (settings.isSoundEnabled() && settings.isErrorSoundEnabled()) {
+            playSound(player, settings.getErrorSoundName());
+        }
+    }
+
+    private void playSound(Player player, String soundName) {
         if (soundName == null || soundName.equalsIgnoreCase("NONE")) {
             return;
         }
 
+        PlayerSettings settings = settingsManager.getSettings(player);
         try {
             Sound sound = Sound.valueOf(soundName.toUpperCase());
             player.playSound(player.getLocation(), sound, settings.getVolume(), settings.getPitch());
@@ -77,6 +86,11 @@ public final class UniversalEc extends JavaPlugin {
             return;
         }
         player.sendMessage(messageManager.getMessage(key));
+    }
+
+    public void sendError(Player player, String key) {
+        sendMessage(player, key);
+        playErrorSound(player);
     }
 
     private void saveDefaultLangFiles() {

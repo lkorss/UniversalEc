@@ -27,13 +27,13 @@ public class EcCommand implements CommandExecutor {
 
         if (!player.hasPermission("universalec.command.ec")) {
             if (!plugin.getConfig().getBoolean("silent-mode.no-permission.on-command-ec", false)) {
-                plugin.sendMessage(player, "no-permission");
+                plugin.sendError(player, "no-permission");
             }
             return true;
         }
 
         if (!player.getInventory().contains(Material.ENDER_CHEST)) {
-            plugin.sendMessage(player, "must-have-chest");
+            plugin.sendError(player, "must-have-chest");
             return true;
         }
 

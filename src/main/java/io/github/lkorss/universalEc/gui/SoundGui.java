@@ -16,9 +16,14 @@ import java.util.List;
 
 public class SoundGui implements InventoryHolder {
 
+    public enum Target {
+        OPEN,
+        ERROR
+    }
+
     private static final int BACK_SLOT = 22;
     private static final int[] SOUND_SLOTS = {10, 11, 12, 13, 14, 15, 16};
-    private static final List<String> SOUNDS = List.of(
+    private static final List<String> OPEN_SOUNDS = List.of(
             "BLOCK_ENDER_CHEST_OPEN",
             "BLOCK_ENDER_CHEST_CLOSE",
             "BLOCK_NOTE_BLOCK_PLING",
@@ -27,15 +32,27 @@ public class SoundGui implements InventoryHolder {
             "UI_BUTTON_CLICK",
             "BLOCK_AMETHYST_BLOCK_CHIME"
     );
+    private static final List<String> ERROR_SOUNDS = List.of(
+            "ENTITY_VILLAGER_NO",
+            "BLOCK_NOTE_BLOCK_BASS",
+            "BLOCK_ANVIL_LAND",
+            "ENTITY_ITEM_BREAK",
+            "UI_BUTTON_CLICK",
+            "BLOCK_AMETHYST_BLOCK_CHIME",
+            "ENTITY_EXPERIENCE_ORB_PICKUP"
+    );
 
     private final UniversalEc plugin;
     private final Player player;
+    private final Target target;
     private final Inventory inventory;
 
-    public SoundGui(UniversalEc plugin, Player player) {
+    public SoundGui(UniversalEc plugin, Player player, Target target) {
         this.plugin = plugin;
         this.player = player;
-        this.inventory = Bukkit.createInventory(this, 27, plugin.getMessageManager().getRawMessage("gui.sound-title"));
+        this.target = target;
+        String titleKey = target == Target.OPEN ? "gui.sound-title" : "gui.error-sound-title";
+        this.inventory = Bukkit.createInventory(this, 27, plugin.getMessageManager().getRawMessage(titleKey));
         refresh();
     }
 
@@ -45,10 +62,12 @@ public class SoundGui implements InventoryHolder {
 
     public void refresh() {
         PlayerSettings settings = plugin.getSettingsManager().getSettings(player);
+        String current = target == Target.OPEN ? settings.getSoundName() : settings.getErrorSoundName();
+        List<String> sounds = sounds();
 
-        for (int i = 0; i < SOUNDS.size() && i < SOUND_SLOTS.length; i++) {
-            String soundName = SOUNDS.get(i);
-            boolean selected = soundName.equalsIgnoreCase(settings.getSoundName());
+        for (int i = 0; i < sounds.size() && i < SOUND_SLOTS.length; i++) {
+            String soundName = sounds.get(i);
+            boolean selected = soundName.equalsIgnoreCase(current);
             String lore = plugin.getMessageManager().getRawMessage(selected ? "gui.selected" : "gui.sound-item-lore");
             inventory.setItem(SOUND_SLOTS[i], item(Material.NOTE_BLOCK, "&e" + soundName, lore));
         }
@@ -69,8 +88,12 @@ public class SoundGui implements InventoryHolder {
         }
 
         PlayerSettings settings = plugin.getSettingsManager().getSettings(player);
-        String soundName = SOUNDS.get(index);
-        settings.setSoundName(soundName);
+        String soundName = sounds().get(index);
+        if (target == Target.OPEN) {
+            settings.setSoundName(soundName);
+        } else {
+            settings.setErrorSoundName(soundName);
+        }
         plugin.getSettingsManager().save(player);
 
         if (settings.isSoundEnabled()) {
@@ -83,6 +106,10 @@ public class SoundGui implements InventoryHolder {
     @Override
     public @NotNull Inventory getInventory() {
         return inventory;
+    }
+
+    private List<String> sounds() {
+        return target == Target.OPEN ? OPEN_SOUNDS : ERROR_SOUNDS;
     }
 
     private int soundIndex(int slot) {

@@ -35,7 +35,7 @@ public class EnderChestClickListener implements Listener {
 
             if (!player.hasPermission("universalec.use.click")) {
                 if (!plugin.getConfig().getBoolean("silent-mode.no-permission.on-click-hand", true)) {
-                    plugin.sendMessage(player, "no-permission");
+                    plugin.sendError(player, "no-permission");
                 }
                 return;
             }
