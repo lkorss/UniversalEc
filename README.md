@@ -39,3 +39,7 @@ Requires Java 21.
 ```
 
 The jar is produced in `build/libs/`. Drop it into your server's `plugins/` folder.
+
+## Changelog
+
+- **1.3** - added the personal settings GUI (`/unec`) with chat silent mode, sound choice, volume, pitch and per-player storage in `playerdata/<uuid>.yml`, plus the new `universalec.settings` permission, while `/unec reload` stays admin-only.
