@@ -2,7 +2,7 @@
 
 Open your ender chest anywhere: with the `/ec` command or by right-clicking with an ender chest in your hand.
 
-Supports Paper, Spigot and Bukkit 1.21+. A Folia build lives in the [`folia`](https://github.com/lkorss/UniversalEc/tree/folia) branch.
+Runs on Paper, Spigot, Bukkit and Folia 1.21+. The plugin is built against `folia-api` and declares `folia-supported: true`, so the same jar works on all of them. On Folia, commands and player events run on the region thread that owns the player, so no scheduler is needed.
 
 ## Commands and permissions
 
