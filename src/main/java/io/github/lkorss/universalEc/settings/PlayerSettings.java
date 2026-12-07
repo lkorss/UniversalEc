@@ -7,18 +7,13 @@ public class PlayerSettings {
     private String soundName;
     private float volume;
     private float pitch;
-    private boolean errorSoundEnabled;
-    private String errorSoundName;
 
-    public PlayerSettings(boolean chatSilent, boolean soundEnabled, String soundName, float volume, float pitch,
-                          boolean errorSoundEnabled, String errorSoundName) {
+    public PlayerSettings(boolean chatSilent, boolean soundEnabled, String soundName, float volume, float pitch) {
         this.chatSilent = chatSilent;
         this.soundEnabled = soundEnabled;
         this.soundName = soundName;
         this.volume = volume;
         this.pitch = pitch;
-        this.errorSoundEnabled = errorSoundEnabled;
-        this.errorSoundName = errorSoundName;
     }
 
     public boolean isChatSilent() {
@@ -59,21 +54,5 @@ public class PlayerSettings {
 
     public void setPitch(float pitch) {
         this.pitch = pitch;
-    }
-
-    public boolean isErrorSoundEnabled() {
-        return errorSoundEnabled;
-    }
-
-    public void setErrorSoundEnabled(boolean errorSoundEnabled) {
-        this.errorSoundEnabled = errorSoundEnabled;
-    }
-
-    public String getErrorSoundName() {
-        return errorSoundName;
-    }
-
-    public void setErrorSoundName(String errorSoundName) {
-        this.errorSoundName = errorSoundName;
     }
 }

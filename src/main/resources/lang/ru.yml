@@ -23,13 +23,6 @@ gui:
   sound-select:
     name: "&eВыбор звука"
     lore: "&7Текущий: &f%sound%"
-  error-sound-title: "&8UniversalEc | Звук ошибки"
-  error-sound:
-    name: "&eЗвук ошибки: %state%"
-    lore: "&7Играет при ошибке или нехватке прав."
-  error-sound-select:
-    name: "&eВыбор звука ошибки"
-    lore: "&7Текущий: &f%sound%"
   volume:
     name: "&eГромкость: &f%value%"
     lore: "&7Диапазон: &f0.0 &7- &f1.0"

@@ -23,13 +23,6 @@ gui:
   sound-select:
     name: "&eChoose sound"
     lore: "&7Current: &f%sound%"
-  error-sound-title: "&8UniversalEc | Error sound"
-  error-sound:
-    name: "&eError sound: %state%"
-    lore: "&7Plays when an action fails or permission is missing."
-  error-sound-select:
-    name: "&eChoose error sound"
-    lore: "&7Current: &f%sound%"
   volume:
     name: "&eVolume: &f%value%"
     lore: "&7Range: &f0.0 &7- &f1.0"

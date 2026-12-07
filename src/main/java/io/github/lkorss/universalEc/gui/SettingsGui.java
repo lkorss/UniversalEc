@@ -22,11 +22,9 @@ public class SettingsGui implements InventoryHolder {
     private static final int VOLUME_MINUS_SLOT = 14;
     private static final int VOLUME_SLOT = 15;
     private static final int VOLUME_PLUS_SLOT = 16;
-    private static final int ERROR_SOUND_TOGGLE_SLOT = 19;
-    private static final int ERROR_SOUND_SELECT_SLOT = 21;
-    private static final int PITCH_MINUS_SLOT = 23;
-    private static final int PITCH_SLOT = 24;
-    private static final int PITCH_PLUS_SLOT = 25;
+    private static final int PITCH_MINUS_SLOT = 21;
+    private static final int PITCH_SLOT = 22;
+    private static final int PITCH_PLUS_SLOT = 23;
 
     private static final float VOLUME_STEP = 0.1f;
     private static final float PITCH_STEP = 0.1f;
@@ -38,7 +36,7 @@ public class SettingsGui implements InventoryHolder {
     public SettingsGui(UniversalEc plugin, Player player) {
         this.plugin = plugin;
         this.player = player;
-        this.inventory = Bukkit.createInventory(this, 36, plugin.getMessageManager().getRawMessage("gui.settings-title"));
+        this.inventory = Bukkit.createInventory(this, 27, plugin.getMessageManager().getRawMessage("gui.settings-title"));
         refresh();
     }
 
@@ -57,7 +55,7 @@ public class SettingsGui implements InventoryHolder {
                 message("gui.sound.name", "%state%", state(settings.isSoundEnabled())),
                 plugin.getMessageManager().getRawMessage("gui.sound.lore")));
 
-        inventory.setItem(SOUND_SELECT_SLOT, item(Material.ENDER_CHEST,
+        inventory.setItem(SOUND_SELECT_SLOT, item(Material.JUKEBOX,
                 plugin.getMessageManager().getRawMessage("gui.sound-select.name"),
                 message("gui.sound-select.lore", "%sound%", settings.getSoundName())));
 
@@ -68,14 +66,6 @@ public class SettingsGui implements InventoryHolder {
                 plugin.getMessageManager().getRawMessage("gui.volume.lore")));
         inventory.setItem(VOLUME_PLUS_SLOT, item(Material.LIME_STAINED_GLASS_PANE,
                 plugin.getMessageManager().getRawMessage("gui.increase")));
-
-        inventory.setItem(ERROR_SOUND_TOGGLE_SLOT, item(Material.REDSTONE_TORCH,
-                message("gui.error-sound.name", "%state%", state(settings.isErrorSoundEnabled())),
-                plugin.getMessageManager().getRawMessage("gui.error-sound.lore")));
-
-        inventory.setItem(ERROR_SOUND_SELECT_SLOT, item(Material.JUKEBOX,
-                plugin.getMessageManager().getRawMessage("gui.error-sound-select.name"),
-                message("gui.error-sound-select.lore", "%sound%", settings.getErrorSoundName())));
 
         inventory.setItem(PITCH_MINUS_SLOT, item(Material.RED_STAINED_GLASS_PANE,
                 plugin.getMessageManager().getRawMessage("gui.decrease")));
@@ -93,16 +83,11 @@ public class SettingsGui implements InventoryHolder {
             case SILENT_SLOT -> settings.setChatSilent(!settings.isChatSilent());
             case SOUND_TOGGLE_SLOT -> settings.setSoundEnabled(!settings.isSoundEnabled());
             case SOUND_SELECT_SLOT -> {
-                new SoundGui(plugin, player, SoundGui.Target.OPEN).open();
+                new SoundGui(plugin, player).open();
                 return;
             }
             case VOLUME_MINUS_SLOT -> settings.setVolume(clamp(settings.getVolume() - VOLUME_STEP, 0.0f, 1.0f));
             case VOLUME_PLUS_SLOT -> settings.setVolume(clamp(settings.getVolume() + VOLUME_STEP, 0.0f, 1.0f));
-            case ERROR_SOUND_TOGGLE_SLOT -> settings.setErrorSoundEnabled(!settings.isErrorSoundEnabled());
-            case ERROR_SOUND_SELECT_SLOT -> {
-                new SoundGui(plugin, player, SoundGui.Target.ERROR).open();
-                return;
-            }
             case PITCH_MINUS_SLOT -> settings.setPitch(clamp(settings.getPitch() - PITCH_STEP, 0.5f, 2.0f));
             case PITCH_PLUS_SLOT -> settings.setPitch(clamp(settings.getPitch() + PITCH_STEP, 0.5f, 2.0f));
             default -> {

@@ -22,8 +22,7 @@ Runs on Paper, Spigot, Bukkit and Folia 1.21+. The plugin is built against `foli
 - turn the chat silent mode on or off (hides all plugin messages),
 - choose the ender chest sound from a short list,
 - change its volume (0.0-1.0) and pitch (0.5-2.0),
-- disable the sound completely,
-- enable a separate error sound (off by default) and choose it from a short list. The error message still appears in chat.
+- disable the sound completely.
 
 Settings are stored per player in `playerdata/<uuid>.yml`. Defaults for new players come from `config.yml`.
 

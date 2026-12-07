@@ -30,7 +30,7 @@ public class UnecCommand implements CommandExecutor {
 
         if (!player.hasPermission("universalec.settings")) {
             if (!plugin.getConfig().getBoolean("silent-mode.no-permission.on-command-admin", false)) {
-                plugin.sendError(player, "no-permission");
+                plugin.sendMessage(player, "no-permission");
             }
             return true;
         }
@@ -43,7 +43,7 @@ public class UnecCommand implements CommandExecutor {
         if (!sender.hasPermission("universalec.admin")) {
             if (!plugin.getConfig().getBoolean("silent-mode.no-permission.on-command-admin", false)) {
                 if (sender instanceof Player player) {
-                    plugin.sendError(player, "no-permission");
+                    plugin.sendMessage(player, "no-permission");
                 } else {
                     sender.sendMessage(plugin.getMessageManager().getMessage("no-permission"));
                 }
