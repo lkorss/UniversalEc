@@ -18,10 +18,10 @@ import java.util.Locale;
 public class SettingsGui implements InventoryHolder {
 
     private static final int SILENT_SLOT = 4;
-    private static final int SOUND_TOGGLE_SLOT = 11;
-    private static final int SOUND_SELECT_SLOT = 13;
-    private static final int VOLUME_SLOT = 15;
-    private static final int PITCH_SLOT = 17;
+    private static final int SOUND_TOGGLE_SLOT = 10;
+    private static final int SOUND_SELECT_SLOT = 12;
+    private static final int VOLUME_SLOT = 14;
+    private static final int PITCH_SLOT = 16;
 
     private static final float STEP = 0.1f;
 
